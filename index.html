@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Business Analytics Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body>
+
+  <h1>📊 Business Analytics Dashboard</h1>
+  <input type="file" id="excelFile" accept=".xlsx,.xls">
+  <div class="search-box">
+    <input type="text" id="searchBox" placeholder="Search Business Name">
+    <select id="categoryFilter">
+    <option value="">All Categories</option>
+</select>
+</div>
+
+  <div class="kpi-container">
+
+    <div class="card">
+        <h3>Total Records</h3>
+        <h2 id="totalRecords">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Categories</h3>
+        <h2 id="totalCategories">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Average Rating</h3>
+        <h2 id="averageRating">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Missing Phone</h3>
+        <h2 id="missingPhone">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Missing Website</h3>
+        <h2 id="missingWebsite">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Missing Both</h3>
+        <h2 id="missingBoth">0</h2>
+    </div>
+
+</div>
+
+  </div>
+
+  <div class="chart-box">
+    <canvas id="categoryChart"></canvas>
+  </div>
+<div class="chart-box">
+    <h2>Rating Distribution</h2>
+    <canvas id="ratingChart"></canvas>
+</div>
+<div class="chart-box">
+    <h2>Top Cities by Business Count</h2>
+    <canvas id="cityChart"></canvas>
+</div>
+<h2>Business Insights</h2>
+
+<div class="insights">
+
+<p>1. Auto Dealer is the largest category.</p>
+
+<p>2. Los Angeles has the highest business concentration.</p>
+
+<p>3. Average rating is above 4 stars.</p>
+
+<p>4. Most businesses have phone numbers.</p>
+
+<p>5. Some businesses are missing websites.</p>
+
+<p>6. Most ratings fall between 4 and 5 stars.</p>
+
+<p>7. Website availability is high.</p>
+
+<p>8. Auto Dealer category dominates the dataset.</p>
+
+<p>9. Few businesses have missing contact information.</p>
+
+<p>10. Businesses with websites generally receive better ratings.</p>
+
+</div>
+<h2>Business Data</h2>
+
+<table id="businessTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Rating</th>
+            <th>Phone</th>
+            <th>Website</th>
+        </tr>
+    </thead>
+
+    <tbody id="tableBody">
+    </tbody>
+</table>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
